@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Home - HR Assessment System{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to Personality Assessment System</h1>
+    <p class="lead">AI-Powered Personality Evaluation for Better Hiring Decisions</p>
+    
+    <div class="hero-features">
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Smart Assessment</h3>
+            <p>Answer behavioral questions tailored to evaluate key personality traits</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>ML-Powered Analysis</h3>
+            <p>Advanced NLP and Machine Learning algorithms analyze your responses</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Detailed Insights</h3>
+            <p>Get comprehensive personality trait scores and actionable feedback</p>
+        </div>
+    </div>
+
+    <div class="cta-buttons">
+        {% if not current_user.is_authenticated %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary btn-lg">Login</a>
+        {% else %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="info-section">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Register & Login</h4>
+            <p>Create your account as a candidate or HR professional</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Complete Assessment</h4>
+            <p>Answer 10 behavioral questions about your experiences</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Get Results</h4>
+            <p>Receive detailed personality trait analysis powered by ML</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

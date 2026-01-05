@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}HR Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>HR Dashboard</h2>
+    <div class="stats-cards">
+        <div class="card">
+            <div class="card-title">Total Candidates</div>
+            <div class="card-value">{{ candidate_data|length }}</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Completed Assessments</div>
+            <div class="card-value">{{ candidate_data|selectattr('assessment')|list|length }}</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Average Score</div>
+            <div class="card-value">
+                {% set avg = candidate_data|selectattr('assessment')|map(attribute='assessment.overall_score')|list|sum / (candidate_data|selectattr('assessment')|list|length or 1) %}
+                {{ "%.1f"|format(avg) }}
+            </div>
+        </div>
+    </div>
+
+    <h3>Candidate Assessments</h3>
+    {% if candidate_data %}
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Email</th>
+                    <th>Communication</th>
+                    <th>Teamwork</th>
+                    <th>Leadership</th>
+                    <th>Problem-Solving</th>
+                    <th>Emotional Stability</th>
+                    <th>Overall</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in candidate_data %}
+                <tr>
+                    <td>{{ data.user.full_name }}</td>
+                    <td>{{ data.user.email }}</td>
+                    {% if data.assessment %}
+                        <td>{{ "%.0f"|format(data.assessment.communication_score) }}</td>
+                        <td>{{ "%.0f"|format(data.assessment.teamwork_score) }}</td>
+                        <td>{{ "%.0f"|format(data.assessment.leadership_score) }}</td>
+                        <td>{{ "%.0f"|format(data.assessment.problem_solving_score) }}</td>
+                        <td>{{ "%.0f"|format(data.assessment.emotional_stability_score) }}</td>
+                        <td>{{ "%.0f"|format(data.assessment.overall_score) }}</td>
+                        <td>{{ data.assessment.completed_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <a href="{{ url_for('view_results', assessment_id=data.assessment.id) }}" class="btn btn-sm btn-primary">View Details</a>
+                        </td>
+                    {% else %}
+                        <td colspan="8">No assessment yet</td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">No candidates registered yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

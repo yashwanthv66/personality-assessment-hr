@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment Results{% endblock %}
+
+{% block content %}
+<div class="results-container">
+    <h2>🎯 Personality Assessment Results</h2>
+    <div class="user-info">
+        <strong>{{ assessment.user.full_name }}</strong><br>
+        <span>Completed on {{ assessment.completed_at.strftime('%B %d, %Y at %I:%M %p') }}</span>
+    </div>
+
+    <section class="overall-assessment">
+        <h3>Overall Assessment</h3>
+        <div class="score-box">
+            <span class="score">{{ "%.1f"|format(assessment.overall_score) }}</span>
+            <span class="score-max">/ 100</span>
+        </div>
+        <div class="trait-label">{{ assessment.get_trait_label(assessment.overall_score) }}</div>
+        <p class="summary">{{ assessment.summary }}</p>
+    </section>
+
+    <section class="trait-breakdown">
+        <h3>Personality Trait Breakdown</h3>
+        <div class="trait-list">
+            <div class="trait-item">
+                <span class="trait-icon">💬</span>
+                <span class="trait-name">Communication</span>
+                <span class="trait-score">{{ "%.1f"|format(assessment.communication_score) }}/100</span>
+                <div class="trait-label">{{ assessment.get_trait_label(assessment.communication_score) }}</div>
+                <p>Your ability to convey ideas clearly and listen effectively.</p>
+            </div>
+            <div class="trait-item">
+                <span class="trait-icon">🤝</span>
+                <span class="trait-name">Teamwork</span>
+                <span class="trait-score">{{ "%.1f"|format(assessment.teamwork_score) }}/100</span>
+                <div class="trait-label">{{ assessment.get_trait_label(assessment.teamwork_score) }}</div>
+                <p>Your capacity to collaborate and work effectively with others.</p>
+            </div>
+            <div class="trait-item">
+                <span class="trait-icon">👑</span>
+                <span class="trait-name">Leadership</span>
+                <span class="trait-score">{{ "%.1f"|format(assessment.leadership_score) }}/100</span>
+                <div class="trait-label">{{ assessment.get_trait_label(assessment.leadership_score) }}</div>
+                <p>Your ability to inspire, guide, and motivate others.</p>
+            </div>
+            <div class="trait-item">
+                <span class="trait-icon">🧩</span>
+                <span class="trait-name">Problem-Solving</span>
+                <span class="trait-score">{{ "%.1f"|format(assessment.problem_solving_score) }}/100</span>
+                <div class="trait-label">{{ assessment.get_trait_label(assessment.problem_solving_score) }}</div>
+                <p>Your analytical thinking and solution-finding capabilities.</p>
+            </div>
+            <div class="trait-item">
+                <span class="trait-icon">🧘</span>
+                <span class="trait-name">Emotional Stability</span>
+                <span class="trait-score">{{ "%.1f"|format(assessment.emotional_stability_score) }}/100</span>
+                <div class="trait-label">{{ assessment.get_trait_label(assessment.emotional_stability_score) }}</div>
+                <p>Your resilience and emotional management under pressure.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="back-dashboard">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+        {% if current_user.is_hr() %}
+        <a href="{{ url_for('hr_dashboard') }}" class="btn btn-secondary">HR Dashboard</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
